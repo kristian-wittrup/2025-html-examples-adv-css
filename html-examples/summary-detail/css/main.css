@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ededed;
+}
+
+.container {
+  width: 80%;
+  margin: auto;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* version 1.0 */
+
+details {
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f8fafc;
+  padding: 10px 14px;
+  transition: box-shadow 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  overflow: hidden; /* to prevent content overflow */
+}
+
+details[open] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+summary {
+  position: relative;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 0;
+  outline: none;
+  transition: color 0.2s;
+}
+
+summary:hover,
+summary:focus {
+  color: #2563eb;
+}
+
+details p {
+  margin-top: 8px;
+  color: #444;
+  font-size: 1rem;
+}
+
+/* version 2.0 - auto closing details when opening a another */
+details::details-content {
+  display: block;
+  block-size: 0;
+  transition-property: block-size, content-visibility;
+  transition-duration: 0.5s;
+  transition-behavior: allow-discrete;
+  overflow: hidden;
+  margin-inline: 22px; /* for spacing inside the <details> */
+}
+
+details[open]::details-content {
+  block-size: auto;
+  block-size: calc-size(auto, size);
+}
+
+/* marker changes */
+
+/* List Item ::marker supports only some CSS properties, so we're using ::before pseudo-element instead */
+details summary::marker,
+:is(::-webkit-details-marker) {
+  content: "+ 😫 ";
+  font-family: monospace;
+  color: red;
+  font-weight: bold;
+}
+
+details[open] summary::marker {
+  content: "\2193 😃 ";
+}
